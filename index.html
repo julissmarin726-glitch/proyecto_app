@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutorial App</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#a78bfa">
+    <style>
+        * { box-sizing: border-box; }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #fdf7ff 0%, #ffe0e8 100%);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* ========== MENSAJES ========== */
+        .mensaje {
+            padding: 12px 16px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-weight: 600;
+            text-align: center;
+            animation: slideIn 0.3s ease;
+        }
+
+        .mensaje.success {
+            background: #dcfce7;
+            color: #166534;
+            border-left: 4px solid #22c55e;
+        }
+
+        .mensaje.error {
+            background: #fee2e2;
+            color: #991b1b;
+            border-left: 4px solid #ef4444;
+        }
+
+        .mensaje.info {
+            background: #dbeafe;
+            color: #1e40af;
+            border-left: 4px solid #3b82f6;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ========== LOGIN & REGISTRO ========== */
+        .card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            padding: 40px;
+            text-align: center;
+        }
+
+        .card.hidden {
+            display: none;
+        }
+
+        .card-header {
+            margin-bottom: 30px;
+        }
+
+        .card-header .icon {
+            font-size: 48px;
+            margin-bottom: 12px;
+        }
+
+        .card-header h2 {
+            font-size: 24px;
+            color: #1f2937;
+            margin: 0;
+            font-weight: 700;
+        }
+
+        .card-header p {
+            color: #6b7280;
+            font-size: 14px;
+            margin: 8px 0 0 0;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        input {
+            padding: 12px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 15px;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #a78bfa;
+            box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.1);
+        }
+
+        button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .btn-primary {
+            width: 100%;
+            background: linear-gradient(135deg, #a78bfa 0%, #c084fc 100%);
+            color: white;
+            margin-bottom: 12px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(167, 139, 250, 0.3);
+        }
+
+        .btn-secondary {
+            width: 100%;
+            background: #f3f4f6;
+            color: #374151;
+        }
+
+        .btn-secondary:hover {
+            background: #e5e7eb;
+        }
+
+        .divider {
+            margin: 24px 0;
+            border: none;
+            border-top: 2px solid #e5e7eb;
+        }
+
+        .divider-text {
+            color: #9ca3af;
+            font-size: 14px;
+            margin: 20px 0;
+        }
+
+        /* ========== MENÚ PRINCIPAL ========== */
+        .menu-header {
+            text-align: center;
+            margin-bottom: 40px;
+            color: white;
+        }
+
+        .menu-header .title {
+            font-size: 32px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .menu-header .subtitle {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.9);
+            margin: 8px 0 0 0;
+        }
+
+        .menu-header .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-top: 8px;
+        }
+
+        .grid-menu {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .menu-btn {
+            padding: 24px 16px;
+            border: none;
+            border-radius: 14px;
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: #374151;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .menu-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .menu-btn .icon {
+            font-size: 32px;
+        }
+
+        .btn-rosa { background: linear-gradient(135deg, #ffe0e8 0%, #ffc0d9 100%); }
+        .btn-azul { background: linear-gradient(135deg, #dcecff 0%, #b3d9ff 100%); }
+        .btn-verde { background: linear-gradient(135deg, #dfffea 0%, #a7f3d0 100%); }
+        .btn-lila { background: linear-gradient(135deg, #f0e1ff 0%, #ddd6fe 100%); }
+        .btn-durazno { background: linear-gradient(135deg, #ffe9d6 0%, #ffcda0 100%); }
+        .btn-menta { background: linear-gradient(135deg, #e0fff7 0%, #a0f3d8 100%); }
+
+        .btn-logout {
+            width: 100%;
+            background: #ef4444;
+            color: white;
+            margin-top: 20px;
+        }
+
+        .btn-logout:hover {
+            background: #dc2626;
+        }
+
+        /* ========== CONTENIDO DINÁMICO ========== */
+        .content {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            padding: 40px;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .content.hidden {
+            display: none;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .content h1 {
+            font-size: 28px;
+            color: #1f2937;
+            margin: 0 0 24px 0;
+        }
+
+        .content h2 {
+            font-size: 18px;
+            color: #374151;
+            margin: 24px 0 12px 0;
+            font-weight: 600;
+        }
+
+        .content ul {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 24px 0;
+        }
+
+        .content li {
+            padding: 8px 0;
+            color: #4b5563;
+            line-height: 1.6;
+        }
+
+        .content li:before {
+            content: "▸ ";
+            color: #a78bfa;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        .content a {
+            color: white;
+            text-decoration: none;
+            padding: 12px 16px;
+            border-radius: 8px;
+            display: inline-block;
+            margin: 8px 8px 8px 0;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .content a:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .content a.link-kotlin { background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%); }
+        .content a.link-cordova { background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); }
+        .content a.link-flutter { background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%); }
+        .content a.link-react { background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); }
+
+        .sensor-box {
+            background: linear-gradient(135deg, #f0e1ff 0%, #e9d5ff 100%);
+            border: 2px solid #d8b4fe;
+            border-radius: 12px;
+            padding: 24px;
+            text-align: center;
+            margin: 24px 0;
+        }
+
+        .sensor-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: #6d28d9;
+            margin: 12px 0;
+            font-family: 'Courier New', monospace;
+        }
+
+        .highlight-box {
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 16px;
+            border-radius: 8px;
+            margin: 16px 0;
+            color: #92400e;
+        }
+
+        .btn-back {
+            width: 100%;
+            background: #6b7280;
+            color: white;
+            margin-top: 24px;
+        }
+
+        .btn-back:hover {
+            background: #4b5563;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 600px) {
+            .container {
+                padding: 0;
+            }
+
+            .card {
+                padding: 24px;
+                border-radius: 12px;
+            }
+
+            .menu-header .title {
+                font-size: 24px;
+            }
+
+            .content {
+                padding: 24px;
+            }
+
+            .grid-menu {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <!-- LOGIN -->
+    <div id="login" class="card">
+        <div class="card-header">
+            <div class="icon">🔐</div>
+            <h2>Iniciar sesión</h2>
+            <p>Accede a tu cuenta</p>
+        </div>
+
+        <div id="loginMensaje"></div>
+
+        <div class="input-group">
+            <input id="usuarioLogin" type="text" placeholder="Usuario" />
+            <input id="claveLogin" type="password" placeholder="Contraseña" />
+        </div>
+
+        <button class="btn-primary" onclick="entrar()">Entrar</button>
+
+        <hr class="divider">
+        <p class="divider-text">¿No tienes cuenta?</p>
+        <button class="btn-secondary" onclick="mostrarRegistro()">Registrarme</button>
+    </div>
+
+    <!-- REGISTRO -->
+    <div id="registro" class="card hidden">
+        <div class="card-header">
+            <div class="icon">🆕</div>
+            <h2>Crear cuenta</h2>
+            <p>Únete a Tutorial App</p>
+        </div>
+
+        <div id="registroMensaje"></div>
+
+        <div class="input-group">
+            <input id="usuarioNuevo" type="text" placeholder="Usuario nuevo" />
+            <input id="claveNueva" type="password" placeholder="Contraseña (mín. 6 caracteres)" />
+            <input id="claveConfirm" type="password" placeholder="Confirmar contraseña" />
+        </div>
+
+        <button class="btn-primary" onclick="registrar()">Guardar</button>
+        <button class="btn-secondary" onclick="mostrarLogin()">Volver</button>
+    </div>
+
+    <!-- MENÚ PRINCIPAL -->
+    <div id="menu" class="hidden">
+        <div class="menu-header">
+            <h1 class="title">📱 Tutorial App</h1>
+            <p class="subtitle">Bienvenido, <span id="usuarioBienvenida">Usuario</span></p>
+            <div class="badge">✅ Funciona sin conexión</div>
+        </div>
+
+        <div class="grid-menu">
+            <button class="menu-btn btn-rosa" onclick="cargarPagina('sensores')">
+                <span class="icon">🔧</span>
+                Sensores
+            </button>
+            <button class="menu-btn btn-azul" onclick="cargarPagina('servicios')">
+                <span class="icon">🔔</span>
+                Servicios
+            </button>
+            <button class="menu-btn btn-verde" onclick="cargarPagina('librerias')">
+                <span class="icon">📚</span>
+                Librerías
+            </button>
+            <button class="menu-btn btn-lila" onclick="cargarPagina('seguridad')">
+                <span class="icon">🔐</span>
+                Seguridad
+            </button>
+            <button class="menu-btn btn-durazno" onclick="cargarPagina('empaquetado')">
+                <span class="icon">📦</span>
+                Empaquetado
+            </button>
+            <button class="menu-btn btn-menta" onclick="cargarPagina('distribucion')">
+                <span class="icon">🚀</span>
+                Distribución
+            </button>
+        </div>
+
+        <button class="btn-primary btn-logout" onclick="logout()">Cerrar sesión</button>
+    </div>
+
+    <!-- CONTENIDO DINÁMICO -->
+    <div id="contenido" class="content hidden"></div>
+</div>
+
+<!-- CONTROL DE VERSIONES -->
+<script>
+const VERSION_CONFIG = {
+  appVersion: '2.1.0',
+  buildDate: new Date().toISOString(),
+  cacheVersion: 'v2.1.0',
+  requiredVersion: '2.0.0',
+  features: {
+    offline: true,
+    sensores: true,
+    notificaciones: true,
+    sync: true
+  }
+};
+
+function mostrarInfoVersionConsola() {
+  console.log('%c📱 TUTORIAL APP', 'font-size: 18px; font-weight: bold; color: #a78bfa');
+  console.log(`%cVersión: ${VERSION_CONFIG.appVersion}`, 'color: #059669; font-weight: bold');
+  console.log(`Build: ${VERSION_CONFIG.buildDate}`);
+  console.log(`Cache: ${VERSION_CONFIG.cacheVersion}`);
+  console.log('Características:', VERSION_CONFIG.features);
+}
+</script>
+
+<!-- BASE DE DATOS Y AUTENTICACIÓN -->
+<script>
+let db;
+
+function initDB() {
+    return new Promise((resolve, reject) => {
+        const request = indexedDB.open('TutorialAppDB', 1);
+        
+        request.onerror = () => reject('Error al abrir BD');
+        request.onsuccess = () => {
+            db = request.result;
+            resolve();
+        };
+        
+        request.onupgradeneeded = (e) => {
+            const newDb = e.target.result;
+            if (!newDb.objectStoreNames.contains('usuarios')) {
+                newDb.createObjectStore('usuarios', { keyPath: 'user' });
+            }
+            if (!newDb.objectStoreNames.contains('datosApp')) {
+                newDb.createObjectStore('datosApp', { keyPath: 'id' });
+            }
+        };
+    });
+}
+
+function guardarUsuario(user, pass) {
+    return new Promise((resolve, reject) => {
+        const tx = db.transaction('usuarios', 'readwrite');
+        const store = tx.objectStore('usuarios');
+        store.add({ user, pass: btoa(pass), fecha: new Date().toISOString() });
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject('Error al guardar');
+    });
+}
+
+function obtenerUsuario(user) {
+    return new Promise((resolve, reject) => {
+        const tx = db.transaction('usuarios', 'readonly');
+        const store = tx.objectStore('usuarios');
+        const request = store.get(user);
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject('Error al obtener');
+    });
+}
+
+function obtenerTodosUsuarios() {
+    return new Promise((resolve, reject) => {
+        const tx = db.transaction('usuarios', 'readonly');
+        const store = tx.objectStore('usuarios');
+        const request = store.getAll();
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject('Error al obtener');
+    });
+}
+
+function mostrarMensaje(id, texto, tipo = 'info') {
+    const elemento = document.getElementById(id);
+    if (!elemento) return;
+    
+    elemento.innerHTML = `<div class="mensaje ${tipo}">${texto}</div>`;
+    setTimeout(() => {
+        elemento.innerHTML = '';
+    }, 4000);
+}
+
+async function registrar() {
+    const user = document.getElementById('usuarioNuevo').value.trim();
+    const pass = document.getElementById('claveNueva').value;
+    const passConfirm = document.getElementById('claveConfirm').value;
+
+    if (!user || !pass || !passConfirm) {
+        mostrarMensaje('registroMensaje', '⚠️ Completa todos los campos', 'error');
+        return;
+    }
+
+    if (pass.length < 6) {
+        mostrarMensaje('registroMensaje', '⚠️ La contraseña debe tener al menos 6 caracteres', 'error');
+        return;
+    }
+
+    if (pass !== passConfirm) {
+        mostrarMensaje('registroMensaje', '⚠️ Las contraseñas no coinciden', 'error');
+        return;
+    }
+
+    try {
+        let usuarios = await obtenerTodosUsuarios();
+        if (usuarios.find(u => u.user === user)) {
+            mostrarMensaje('registroMensaje', '⚠️ Ese usuario ya existe', 'error');
+            return;
+        }
+        
+        await guardarUsuario(user, pass);
+        mostrarMensaje('registroMensaje', '✅ Usuario registrado correctamente', 'success');
+        setTimeout(() => {
+            document.getElementById('usuarioNuevo').value = '';
+            document.getElementById('claveNueva').value = '';
+            document.getElementById('claveConfirm').value = '';
+            mostrarLogin();
+        }, 1500);
+    } catch (err) {
+        mostrarMensaje('registroMensaje', `❌ Error: ${err}`, 'error');
+    }
+}
+
+function mostrarRegistro() {
+    document.getElementById('login').classList.add('hidden');
+    document.getElementById('registro').classList.remove('hidden');
+}
+
+function mostrarLogin() {
+    document.getElementById('login').classList.remove('hidden');
+    document.getElementById('registro').classList.add('hidden');
+}
+
+async function entrar() {
+    const user = document.getElementById('usuarioLogin').value.trim();
+    const pass = document.getElementById('claveLogin').value;
+    
+    if (!user || !pass) {
+        mostrarMensaje('loginMensaje', '⚠️ Completa todos los campos', 'error');
+        return;
+    }
+
+    try {
+        let usuario = await obtenerUsuario(user);
+        
+        if (usuario && btoa(pass) === usuario.pass) {
+            mostrarMensaje('loginMensaje', '✅ Acceso correcto', 'success');
+            setTimeout(() => {
+                document.getElementById('login').classList.add('hidden');
+                document.getElementById('registro').classList.add('hidden');
+                document.getElementById('menu').classList.remove('hidden');
+                document.getElementById('usuarioBienvenida').textContent = user;
+                document.getElementById('usuarioLogin').value = '';
+                document.getElementById('claveLogin').value = '';
+            }, 1000);
+        } else {
+            mostrarMensaje('loginMensaje', '❌ Usuario o contraseña incorrectos', 'error');
+        }
+    } catch (err) {
+        mostrarMensaje('loginMensaje', `❌ Error: ${err}`, 'error');
+    }
+}
+
+function logout() {
+    document.getElementById('menu').classList.add('hidden');
+    document.getElementById('contenido').classList.add('hidden');
+    document.getElementById('login').classList.remove('hidden');
+}
+</script>
+
+<!-- CARGAR PÁGINAS DINÁMICAS -->
+<script>
+function cargarPagina(pagina) {
+    const contenidos = {
+        sensores: `
+            <h1>🔧 Gestión de Sensores</h1>
+            
+            <h2>Tipos de Sensores</h2>
+            <ul>
+                <li>Acelerómetro</li>
+                <li>Giroscopio</li>
+                <li>GPS (ubicación)</li>
+                <li>Sensor de proximidad</li>
+                <li>Sensor de luz ambiental</li>
+            </ul>
+
+            <h2>Datos en vivo</h2>
+            <div class="sensor-box">
+                <p>Mueve tu dispositivo para ver datos del acelerómetro</p>
+                <div class="sensor-value">X: <span id="sensorX">0.00</span></div>
+                <div class="sensor-value">Y: <span id="sensorY">0.00</span></div>
+                <div class="sensor-value">Z: <span id="sensorZ">0.00</span></div>
+            </div>
+            
+            <button class="btn-primary btn-back" onclick="volverMenu()">⬅ Volver al menú</button>
+        `,
+        servicios: `
+            <h1>🔔 Servicios y Notificaciones</h1>
+            
+            <h2>Tareas en segundo plano</h2>
+            <ul>
+                <li>Service Workers</li>
+                <li>Background Sync</li>
+                <li>Background Fetch</li>
+            </ul>
+
+            <h2>Notificaciones</h2>
+            <p>Prueba enviar una notificación a tu dispositivo</p>
+            <button class="btn-primary" onclick="notificar()">🔔 Probar notificación</button>
+
+            <button class="btn-primary btn-back" onclick="volverMenu()">⬅ Volver al menú</button>
+        `,
+        librerias: `
+            <h1>📚 Librerías y Toolkits</h1>
+            
+            <ul>
+                <li>Kotlin para desarrollo nativo Android</li>
+                <li>Apache Cordova para PWAs</li>
+                <li>Flutter para desarrollo multiplataforma</li>
+                <li>React Native para aplicaciones híbridas</li>
+            </ul>
+
+            <h2>Enlaces útiles</h2>
+            <a href="https://developer.android.com/kotlin?hl=es-419" target="_blank" class="link-kotlin">📘 Kotlin Android</a>
+            <a href="https://cordova.apache.org/" target="_blank" class="link-cordova">⚙️ Apache Cordova</a>
+            <a href="https://flutter.dev" target="_blank" class="link-flutter">🎨 Flutter</a>
+            <a href="https://reactnative.dev" target="_blank" class="link-react">⚛️ React Native</a>
+
+            <button class="btn-primary btn-back" onclick="volverMenu()">⬅ Volver al menú</button>
+        `,
+        seguridad: `
+            <h1>🔐 Seguridad y Depuración</h1>
+            
+            <h2>Herramientas de Depuración</h2>
+            <ul>
+                <li>Chrome DevTools</li>
+                <li>Firefox Developer Tools</li>
+                <li>Android Studio Logcat</li>
+            </ul>
+
+            <div class="highlight-box">
+                <strong>Consejo:</strong> Presiona F12 o Cmd+I en tu navegador para abrir las herramientas de desarrollador
+            </div>
+
+            <h2>Mecanismos de seguridad</h2>
+            <ul>
+                <li>Permisos de aplicación</li>
+                <li>Cifrado de datos</li>
+                <li>Almacenamiento seguro</li>
+                <li>OAuth – Firebase</li>
+            </ul>
+
+            <button class="btn-primary btn-back" onclick="volverMenu()">⬅ Volver al menú</button>
+        `,
+        empaquetado: `
+            <h1>📦 Empaquetado</h1>
+            
+            <h2>Formatos de empaquetado</h2>
+            <ul>
+                <li><strong>APK</strong> – Android Package Kit (formato tradicional)</li>
+                <li><strong>AAB</strong> – Android App Bundle (recomendado para Google Play)</li>
+                <li><strong>ZIP</strong> – Comprimido para distribución web</li>
+            </ul>
+
+            <div class="highlight-box">
+                <strong>ℹ️ Nota:</strong> Google Play requiere AAB desde 2021. Los APK se usan para instalación directa.
+            </div>
+
+            <button class="btn-primary btn-back" onclick="volverMenu()">⬅ Volver al menú</button>
+        `,
+        distribucion: `
+            <h1>🚀 Distribución</h1>
+            
+            <h2>Canales de distribución</h2>
+            <ul>
+                <li><strong>Google Play</strong> – Tienda oficial de Android</li>
+                <li><strong>APK Directa</strong> – Descarga manual de archivos</li>
+                <li><strong>GitHub Pages</strong> – PWA disponible en web</li>
+            </ul>
+
+            <div class="highlight-box">
+                <strong>✨ Esta app:</strong> Es una PWA que funciona offline y se puede descargar desde cualquier navegador (Chrome, Edge, Firefox).
+            </div>
+
+            <button class="btn-primary btn-back" onclick="volverMenu()">⬅ Volver al menú</button>
+        `
+    };
+
+    document.getElementById('menu').classList.add('hidden');
+    document.getElementById('contenido').classList.remove('hidden');
+    document.getElementById('contenido').innerHTML = contenidos[pagina];
+
+    if (pagina === 'sensores') {
+        iniciarSensores();
+    }
+}
+
+function volverMenu() {
+    document.getElementById('contenido').classList.add('hidden');
+    document.getElementById('menu').classList.remove('hidden');
+}
+
+function iniciarSensores() {
+    window.addEventListener('devicemotion', function(e) {
+        if (e.acceleration) {
+            document.getElementById('sensorX').textContent = (e.acceleration.x || 0).toFixed(2);
+            document.getElementById('sensorY').textContent = (e.acceleration.y || 0).toFixed(2);
+            document.getElementById('sensorZ').textContent = (e.acceleration.z || 0).toFixed(2);
+        }
+    });
+}
+
+function notificar() {
+    if (!('Notification' in window)) {
+        alert('Este navegador no soporta notificaciones');
+        return;
+    }
+
+    Notification.requestPermission().then(res => {
+        if (res === 'granted') {
+            new Notification('¡Hola desde Tutorial App!', {
+                body: '✅ Notificación recibida correctamente',
+                icon: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><circle cx="96" cy="96" r="96" fill="%23a78bfa"/><text x="96" y="110" font-size="120" text-anchor="middle" fill="white" font-family="Arial">📱</text></svg>'
+            });
+        } else {
+            alert('Permiso de notificaciones denegado');
+        }
+    });
+}
+</script>
+
+<!-- SERVICE WORKER Y INICIALIZACIÓN -->
+<script>
+if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js')
+        .then(() => console.log('✅ Service Worker registrado'))
+        .catch(err => console.log('❌ Error SW:', err));
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
+    try {
+        await initDB();
+        console.log('✅ IndexedDB inicializada');
+        mostrarInfoVersionConsola();
+    } catch (err) {
+        console.error('❌ Error al inicializar:', err);
+    }
+});
+</script>
+
+</body>
+</html>
+
+
+
+
+

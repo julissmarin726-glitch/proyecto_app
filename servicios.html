@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Servicios y Notificaciones</title>
+    <link rel="stylesheet" href="estilos.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+
+<body>
+
+<h1>🔔 Servicios y Notificaciones</h1>
+
+<h2>Tareas en segundo plano</h2>
+<ul>
+    <li>Service Workers</li>
+    <li>Background Sync</li>
+    <li>Background Fetch</li>
+</ul>
+
+<h2>Notificaciones</h2>
+<button class="btn-login" onclick="notificar()">Probar notificación</button>
+
+<script>
+function notificar(){
+    Notification.requestPermission().then(res=>{
+        if(res==="granted"){
+            new Notification("¡Hola desde tu PWA!");
+        }
+    });
+}
+</script>
+
+<br><br>
+<a class="btn-login" href="index.html">⬅ Volver al menú</a>
+
+</body>
+</html>
+
+

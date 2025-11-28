@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestión de Sensores</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+
+<h1>🔧 Gestión de Sensores</h1>
+
+<h2>Tipos de Sensores</h2>
+<ul>
+    <li>Acelerómetro</li>
+    <li>Giroscopio</li>
+    <li>GPS (ubicación)</li>
+    <li>Sensor de proximidad</li>
+    <li>Sensor de luz ambiental</li>
+</ul>
+
+<h2>Ejemplo de lectura del acelerómetro</h2>
+<pre>
+window.addEventListener("devicemotion", e=>{
+    console.log(e.acceleration.x);
+});
+</pre>
+
+<h2>Prueba en vivo</h2>
+<div id="datos" class="sensor-box">
+    Moviendo el dispositivo...
+</div>
+
+<script>
+window.addEventListener("devicemotion", function(e){
+    document.getElementById("datos").innerHTML = `
+        <p>X: ${e.acceleration.x}</p>
+        <p>Y: ${e.acceleration.y}</p>
+        <p>Z: ${e.acceleration.z}</p>
+    `;
+});
+</script>
+
+<br>
+<a class="btn-login" href="index.html">⬅ Volver al menú</a>
+
+</body>
+</html>
+
+
